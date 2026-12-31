@@ -1,0 +1,5 @@
+/* runs first so the page never flashes the wrong colors. style + light/dark stay on this device */
+(()=>{const R=document.documentElement,m=matchMedia('(prefers-color-scheme:dark)'),g=(k,ok)=>{try{const v=localStorage.getItem(k);return ok.includes(v)?v:null}catch{return null}},p=(k,v)=>{try{localStorage.setItem(k,v)}catch{}},S=['sunflower','neutral','mono','neon'],M=['light','dark','auto'];
+let mode=g('studyapkg-mode',M)||'dark',style=g('studyapkg-style',S)||g('medwniya-v1-st',S)||'sunflower';
+const on=()=>{R.dataset.style=style;R.classList.toggle('dark',style==='neon'||mode==='dark'||mode==='auto'&&m.matches);const t=document.querySelector('meta[name=theme-color]');if(t)t.content=getComputedStyle(R).getPropertyValue('--bg').trim()||'#000';window.onlook?.()};
+m.addEventListener('change',on);window.look={mode:()=>mode,style:()=>style,dark:()=>R.classList.contains('dark'),setMode:v=>{mode=v;p('studyapkg-mode',v);on()},setStyle:v=>{style=v;p('studyapkg-style',v);on()}};on();addEventListener('DOMContentLoaded',on)})();

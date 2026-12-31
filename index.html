@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" class="dark" data-style="sunflower"><head><meta charset="utf-8">
+<title>studyapkg</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; worker-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' blob: data:; media-src blob:; connect-src 'self' https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer"><meta name="robots" content="noindex"><meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="studyapkg"><meta name="apple-mobile-web-app-status-bar-style" content="black">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css"><script src="theme.js"></script></head><body>
+<div id="hello"><svg viewBox="-52 -52 104 104" aria-hidden="true"></svg><p id="helloName">hello</p><small>one card at a time.</small></div>
+<div id="home">
+ <header id="top"><div><h1>studyapkg</h1><span id="clock"></span></div><button class="pill" id="syncBtn"></button><button class="pill" id="setBtn">settings</button></header>
+ <main>
+  <section id="empty" hidden><div class="hd"><h2>plant your first deck</h2></div><p class="dim">add an anki .apkg or .colpkg from this device. on your second device, link github and your decks come over.</p><div class="row" style="margin-top:14px"><button class="go pill" id="addFirst">choose a deck file</button><button class="pill" id="connFirst">link this device</button></div></section>
+  <section class="hey" id="hey" hidden><div><h2 id="hi"></h2><p id="nextUp"></p><div class="row"><button class="go" id="startBtn">study</button><button id="redoStop" hidden>stop redo</button></div></div><svg viewBox="0 0 138 176" aria-hidden="true" id="heyArt"></svg></section>
+  <section id="scopeSec" hidden><div class="hd"><h2>studying</h2><button class="pill" id="scopeBtn">change</button></div><h3 id="scopeName"></h3><p class="dim" id="seen"></p><div class="bar"><i id="seenBar"></i></div><button class="pill" id="redoBlock">redo these from the start</button></section>
+  <section><div class="hd"><h2>this week</h2><small id="todayLine"></small></div><div class="shelf" id="shelf"></div><p class="dim" id="weekLine"></p></section>
+  <section id="monthSec"><div class="hd"><h2>month by month</h2><select id="month" aria-label="month"></select></div><div class="cal" id="cal"></div><div class="nums" id="figs"></div><div class="row"><button class="pill" id="redoMissed"></button><button class="pill" id="redoMonth"></button><button class="pill" id="expMonth">save this month’s list</button></div><ul class="list" id="missed"></ul></section>
+  <section id="stubSec" hidden><div class="hd"><h2>stubborn cards</h2><button class="pill" id="stubBtn">practice them</button></div><p class="dim">you’ve pressed idk on these 3 or more times.</p><ul class="list" id="stub"></ul></section>
+ </main>
+</div>
+<div id="study" hidden>
+ <div class="stop"><button class="pill" id="quit">done</button><div class="grow" id="where"></div><button class="pill" id="undo">undo</button><svg id="mini" viewBox="0 2 100 126" aria-hidden="true"></svg></div>
+ <div class="bar" style="margin:0 0 6px"><i id="meter"></i></div><div id="stage" tabindex="-1"></div><div id="foot"></div>
+</div>
+<div id="toast" role="status" aria-live="polite"></div>
+<dialog id="zoom"><button id="zoomX">close</button><img alt="card picture, enlarged"></dialog>
+<dialog id="work"><h2 id="workT">adding your deck</h2><p class="dim" id="workS" style="margin:8px 0" role="status"></p><div class="bar"><i id="workB"></i></div><p class="dim" style="margin:10px 0 14px">keep this page open. big decks can take a few minutes.</p><button class="pill" id="workX">cancel</button></dialog>
+<dialog id="pick"><div class="hd"><h2>what to study</h2><button class="pill" id="pickX">close</button></div><input id="pickQ" type="text" placeholder="search decks and tags" aria-label="search decks and tags" autocapitalize="off" autocorrect="off" spellcheck="false"><div id="pickList"></div></dialog>
+<dialog id="settings"><div class="set">
+ <div class="hd"><h2>settings</h2><button class="pill" id="setX">close</button></div>
+ <div><h3>look</h3><div class="lks" id="styles"></div><div class="chips" id="modes"></div></div>
+ <div><h3>studying</h3>
+  <div class="field"><label for="name">my name</label><input id="name" type="text" maxlength="24" style="width:56%"></div>
+  <div class="field"><label for="goal">cards a day for a full bloom</label><input id="goal" type="number" min="5" max="1000"></div>
+  <div class="field"><label for="srs">bring back on later days</label><select id="srs"><option value="missed">only idk and hard</option><option value="all">every card</option></select></div>
+  <div class="field"><label for="quiz">pop quizzes</label><select id="quiz"><option value="0">off</option><option value="1">now and then</option><option value="2">often</option></select></div>
+  <div class="field"><label for="clockSet">timer while i think</label><select id="clockSet"><option value="1">show</option><option value="0">hide until i answer</option></select></div>
+  <p class="dim">a new day starts at 4 am, so late nights count for the same flower.</p></div>
+ <div><h3>decks</h3><ul class="list" id="packs" style="margin:0"></ul><p class="dim" id="space"></p><div><button class="pill" id="addDeck">add a deck file</button></div></div>
+ <div><h3>keep phone + laptop linked</h3><div id="connected" hidden><p id="connTxt"></p><p class="dim" id="connMsg" style="margin:4px 0 10px"></p><div class="row"><button class="pill" id="syncNow">sync now</button><button class="pill" id="disc">unlink this device</button></div></div>
+  <div id="connect" style="display:grid;gap:10px"><ol><li>use your private repository, studyapkgpriv.</li><li><a target="_blank" rel="noopener" href="https://github.com/settings/personal-access-tokens/new?name=studyapkg&contents=write">make a fine-grained token</a>. choose <b>only select repositories</b> and pick studyapkgpriv. under permissions, set <b>contents</b> to <b>read and write</b>.</li><li>paste it here, then do the same on your other device.</li></ol>
+  <div class="stack"><label for="repo">repository</label><input id="repo" type="text" placeholder="yourname/studyapkgpriv" autocapitalize="off" autocorrect="off" spellcheck="false"></div>
+  <div class="stack"><label for="token">token</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_…"></div>
+  <p class="bad" id="connErr" role="alert"></p><div><button class="go pill" id="connBtn">link this device</button></div><p class="dim">the token stays in this browser and only goes to github. don’t use it on a shared computer.</p></div></div>
+ <div><h3>backup</h3><p class="dim">saves your answers and settings, not the decks.</p><div class="row"><button class="pill" id="backup">save backup file</button><button class="pill" id="restore">load backup file</button></div></div>
+</div></dialog>
+<input id="file" type="file" hidden><input id="bfile" type="file" accept=".json,application/json" hidden>
+<script src="fzstd.js" defer></script><script src="app.js" defer></script>
+</body></html>
